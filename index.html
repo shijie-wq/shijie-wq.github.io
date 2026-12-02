@@ -1,237 +1,290 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title> Brief Portfolio </title>
-  <style>
-    a {
-      color: #ea580c;
-      padding: 0 0.2em;
-      border-radius: 0.3em;
-      transition: background 0.2s, color 0.2s;
-    }
-    a:hover {
-      background: #ea580c;
-      color: white;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brief Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+<style>
+/* CSS goes here. It decides how things look. */
+body {
+  max-width: 40rem;
+  margin: 3rem auto;
+  padding: 0 1rem;
+  text-align: center;
+  font-family: "Poppins", system-ui, sans-serif;
+  background: #fff7ed;
+  color: #431407;
+  min-height: 100vh;
+}
+h1 { color: #ea580c; }
+a {
+  color: #ea580c;
+  padding: 0 0.2em;
+  border-radius: 0.3em;
+  transition: background 0.2s, color 0.2s;
+}
+a:hover { background: #ea580c; color: white; }
 
-    body {
-      max-width: 40rem;
-      margin: 3rem auto;
-      padding: 0 1rem;
-      text-align: center;
-      font-family: 'Poppins', system-ui, sans-serif;
-      background: #fff7ed;
-      color: #431407;
-      min-height: 100vh;
-    }
-
-    h1 {
-      color: #ea580c;
-    }
-
-    ul {
-      list-style-position: inside;
-      padding: 0;
-    }
-
-    /* New Styles for the Button & Game */
-    #play-btn {
-      background: #ea580c;
-      color: white;
-      border: none;
-      padding: 10px 20px;
-      font-size: 1rem;
-      font-weight: bold;
-      border-radius: 8px;
-      cursor: pointer;
-      margin-top: 1.5rem;
-      transition: transform 0.1s, background 0.2s;
-    }
-
-    #play-btn:hover {
-      background: #c2410c;
-      transform: scale(1.05);
-    }
-
-    #game-container {
-      display: none; /* Hidden until button is clicked */
-      margin-top: 1.5rem;
-    }
-
-    canvas {
-      background: #ffffff;
-      border: 2px solid #ea580c;
-      border-radius: 8px;
-      display: block;
-      margin: 0 auto;
-    }
-  </style>
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
-
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+/* NEW: button + game styles */
+#play-btn {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: white;
+  background: #ea580c;
+  border: none;
+  border-radius: 0.6em;
+  padding: 0.6em 1.4em;
+  margin: 1rem 0;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.2s;
+}
+#play-btn:hover { background: #c2410c; transform: scale(1.05); }
+#game-box { display: none; margin-top: 0.5rem; }
+#game-box.open { display: block; }
+#game {
+  width: 100%;
+  max-width: 600px;
+  background: #fff;
+  border: 3px solid #ea580c;
+  border-radius: 0.5em;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+#hint { font-size: 0.85rem; opacity: 0.7; }
+</style>
 </head>
-  
 <body>
-  <h1> Portfolio! </h1>
-  <p> I am Yongjie from Victoria Junior College. My subject combination is Physics, Computing, Mathematics and Economics. My CCA is Data Club.</p>
+<h1>Portfolio!</h1>
+<p>I am Yongjie from Victoria Junior College. My subject combination is Physics, Computing, Mathematics and Economics. My CCA is Data Club.</p>
+<!-- HTML goes here. It decides what's on the page. -->
+<ul>
+  <li>Badminton 🏸</li>
+  <li>Travelling</li>
+  <li>Listening to music 🎶</li>
+</ul>
+<a href="https://www.youtube.com">My favourite videos</a>
+<p>
+  Find me on
+  <a href="https://www.instagram.com/your_username">Instagram</a>
+  and
+  <a href="https://github.com/your_username">GitHub</a>.
+</p>
 
-  <ul>
-    <li>Badminton 🏸</li>
-    <li>Travelling</li>
-    <li>Listening to music 🎶</li>
-  </ul>
-  
-  <a href="https://www.youtube.com">My favourite videos</a>
+<!-- NEW: button and game -->
+<button id="play-btn">Click me!</button>
+<div id="game-box">
+  <canvas id="game" width="600" height="160"></canvas>
+  <p id="hint">Press Space / ↑ or tap the game to jump. Hold ↓ to duck.</p>
+</div>
 
-  <p>
-    Find me on
-    <a href="https://www.instagram.com/your_username">Instagram</a>
-    and
-    <a href="https://github.com/your_username">GitHub</a>.
-  </p>
+<script>
+// JavaScript goes here. It makes things happen.
+const btn = document.getElementById("play-btn");
+const box = document.getElementById("game-box");
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
 
-  <!-- New Button and Game Area -->
-  <button id="play-btn">click me</button>
+const W = canvas.width, H = canvas.height, GROUND = 130;
+const COLOR = "#431407";
 
-  <div id="game-container">
-    <p><strong>Press SPACE or Click the game to Jump!</strong></p>
-    <canvas id="gameCanvas" width="500" height="150"></canvas>
-  </div>
-  
-  <script>
-    const playBtn = document.getElementById("play-btn");
-    const gameContainer = document.getElementById("game-container");
-    const canvas = document.getElementById("gameCanvas");
-    const ctx = canvas.getContext("2d");
+let dino, obstacles, speed, score, level, best = 0;
+let running = false, started = false, over = false;
+let lastTime = 0, sinceSpawn = 0, nextGap = 0, levelFlash = 0, frame = 0;
 
-    // Game Variables
-    let isGameRunning = false;
-    let score = 0;
-    let gameSpeed = 4;
-    let animationId;
+function reset() {
+  dino = { x: 40, y: GROUND, vy: 0, w: 34, h: 40, ducking: false };
+  obstacles = [];
+  speed = 6;
+  score = 0;
+  level = 1;
+  sinceSpawn = 0;
+  nextGap = 400;
+  over = false;
+}
 
-    const dino = {
-      x: 50,
-      y: 110,
-      width: 25,
-      height: 30,
-      dy: 0,
-      jumpPower: -10,
-      gravity: 0.5,
-      grounded: true
-    };
+// Level goes up every 150 points; speed rises with each level
+function updateLevel() {
+  const newLevel = Math.floor(score / 150) + 1;
+  if (newLevel > level) {
+    level = newLevel;
+    levelFlash = 90;
+  }
+  speed = Math.min(6 + (level - 1) * 1.1 + score * 0.0015, 17);
+}
 
-    const cactus = {
-      x: 500,
-      y: 115,
-      width: 18,
-      height: 25
-    };
+function jump() {
+  if (!running) return;
+  if (over) { reset(); return; }
+  if (dino.y >= GROUND) dino.vy = -11.5;
+}
 
-    // Show game and start loop when button is clicked
-    playBtn.addEventListener("click", () => {
-      gameContainer.style.display = "block";
-      playBtn.style.display = "none"; // Hide the button once clicked
-      startGame();
-    });
+function spawn() {
+  // Birds appear from level 3 onwards
+  if (level >= 3 && Math.random() < 0.3) {
+    const high = Math.random() < 0.5;
+    obstacles.push({ type: "bird", x: W + 20, w: 34, h: 22, y: GROUND - (high ? 62 : 22) });
+  } else {
+    // From level 2, cacti can come in clusters
+    const count = level >= 2 && Math.random() < 0.4 ? 2 : 1;
+    const h = 30 + Math.random() * 20;
+    obstacles.push({ type: "cactus", x: W + 20, w: 14 * count + 4, h, y: GROUND, count });
+  }
+  // Gaps get tighter as speed rises, but never impossible
+  nextGap = 260 + speed * 14 + Math.random() * 180;
+  sinceSpawn = 0;
+}
 
-    function jump() {
-      if (dino.grounded && isGameRunning) {
-        dino.dy = dino.jumpPower;
-        dino.grounded = false;
-      } else if (!isGameRunning) {
-        // Restart game if Game Over
-        startGame();
-      }
+function hit(a, b) {
+  const p = 5; // forgiving hitbox
+  return a.x + p < b.x + b.w - p && a.x + a.w - p > b.x + p &&
+         a.y - a.h + p < b.y && a.y - p > b.y - b.h + p;
+}
+
+function update(dt) {
+  // dino physics
+  dino.ducking = keys.ArrowDown && dino.y >= GROUND;
+  dino.vy += 0.65 * dt;
+  dino.y += dino.vy * dt;
+  if (dino.y > GROUND) { dino.y = GROUND; dino.vy = 0; }
+  if (dino.y < GROUND && keys.ArrowDown) dino.vy += 1.2 * dt; // fast-fall
+
+  const d = { x: dino.x, y: dino.y, w: dino.ducking ? 44 : dino.w, h: dino.ducking ? 24 : dino.h };
+
+  // move obstacles
+  obstacles.forEach(o => o.x -= speed * dt);
+  obstacles = obstacles.filter(o => o.x + o.w > -10);
+  sinceSpawn += speed * dt;
+  if (sinceSpawn > nextGap) spawn();
+
+  for (const o of obstacles) {
+    if (hit(d, o)) {
+      over = true;
+      best = Math.max(best, Math.floor(score));
+      return;
     }
+  }
 
-    // Controls: Spacebar or Clicking the Canvas
-    window.addEventListener("keydown", (e) => {
-      if (e.code === "Space") {
-        e.preventDefault(); // Prevents page from scrolling down
-        jump();
-      }
-    });
-    canvas.addEventListener("click", jump);
+  score += speed * dt * 0.08;
+  updateLevel();
+  if (levelFlash > 0) levelFlash -= dt;
+}
 
-    function startGame() {
-      isGameRunning = true;
-      score = 0;
-      gameSpeed = 4;
-      dino.y = 110;
-      dino.dy = 0;
-      cactus.x = 500;
-      update();
+function drawDino() {
+  const x = dino.x, y = dino.y;
+  ctx.fillStyle = COLOR;
+  if (dino.ducking) {
+    ctx.fillRect(x, y - 24, 44, 18);          // body
+    ctx.fillRect(x + 32, y - 24, 14, 12);     // head
+    ctx.fillStyle = "#fff"; ctx.fillRect(x + 40, y - 22, 3, 3);
+    ctx.fillStyle = COLOR;
+  } else {
+    ctx.fillRect(x + 6, y - 28, 22, 22);      // body
+    ctx.fillRect(x + 16, y - 40, 18, 14);     // head
+    ctx.fillRect(x, y - 20, 8, 6);            // tail
+    ctx.fillRect(x + 24, y - 24, 8, 3);       // arm
+    ctx.fillStyle = "#fff"; ctx.fillRect(x + 27, y - 37, 3, 3);
+    ctx.fillStyle = COLOR;
+  }
+  // legs alternate while running
+  const step = dino.y >= GROUND && Math.floor(frame / 6) % 2 === 0;
+  ctx.fillRect(x + 10, y - 8, 6, step ? 8 : 4);
+  ctx.fillRect(x + 20, y - 8, 6, step ? 4 : 8);
+}
+
+function drawObstacle(o) {
+  ctx.fillStyle = COLOR;
+  if (o.type === "cactus") {
+    for (let i = 0; i < o.count; i++) {
+      const cx = o.x + i * 14;
+      ctx.fillRect(cx + 4, o.y - o.h, 8, o.h);
+      ctx.fillRect(cx, o.y - o.h * 0.6, 4, 10);
+      ctx.fillRect(cx + 12, o.y - o.h * 0.75, 4, 10);
     }
+  } else {
+    const flap = Math.floor(frame / 10) % 2 === 0;
+    ctx.fillRect(o.x + 8, o.y - 14, 22, 8);          // body
+    ctx.fillRect(o.x, o.y - 12, 10, 4);              // beak
+    ctx.fillRect(o.x + 12, o.y - (flap ? 22 : 6), 10, flap ? 8 : 6); // wing
+  }
+}
 
-    function update() {
-      if (!isGameRunning) return;
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  // ground
+  ctx.fillStyle = COLOR;
+  ctx.fillRect(0, GROUND, W, 2);
+  for (let i = 0; i < 12; i++) {
+    const gx = ((i * 57 - frame * speed * 0.5) % W + W) % W;
+    ctx.fillRect(gx, GROUND + 8, 10, 2);
+  }
+  drawDino();
+  obstacles.forEach(drawObstacle);
 
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.font = "bold 14px Poppins, sans-serif";
+  ctx.textAlign = "right";
+  ctx.fillText("HI " + String(best).padStart(5, "0") + "  " + String(Math.floor(score)).padStart(5, "0"), W - 10, 20);
+  ctx.textAlign = "left";
+  ctx.fillText("Level " + level, 10, 20);
 
-      // Draw Ground Line
-      ctx.beginPath();
-      ctx.moveTo(0, 140);
-      ctx.lineTo(canvas.width, 140);
-      ctx.strokeStyle = "#431407";
-      ctx.stroke();
+  ctx.textAlign = "center";
+  if (levelFlash > 0 && Math.floor(levelFlash / 8) % 2 === 0 && !over) {
+    ctx.fillStyle = "#ea580c";
+    ctx.font = "bold 22px Poppins, sans-serif";
+    ctx.fillText("LEVEL " + level + "!", W / 2, 60);
+  }
+  if (!started) {
+    ctx.font = "bold 16px Poppins, sans-serif";
+    ctx.fillText("Press Space or tap to start", W / 2, 70);
+  }
+  if (over) {
+    ctx.fillStyle = "#ea580c";
+    ctx.font = "bold 26px Poppins, sans-serif";
+    ctx.fillText("GAME OVER", W / 2, 65);
+    ctx.fillStyle = COLOR;
+    ctx.font = "14px Poppins, sans-serif";
+    ctx.fillText("Press Space or tap to restart", W / 2, 90);
+  }
+}
 
-      // Dino Physics (Gravity & Jumping)
-      dino.dy += dino.gravity;
-      dino.y += dino.dy;
+function loop(t) {
+  if (!running) return;
+  const dt = Math.min((t - lastTime) / 16.67, 3); // 1 = one 60fps frame
+  lastTime = t;
+  if (started && !over) { update(dt); frame += dt; }
+  draw();
+  requestAnimationFrame(loop);
+}
 
-      // Keep Dino on the ground
-      if (dino.y >= 110) {
-        dino.y = 110;
-        dino.dy = 0;
-        dino.grounded = true;
-      }
+const keys = {};
+document.addEventListener("keydown", e => {
+  if (!running) return;
+  if (["Space", "ArrowUp", "ArrowDown"].includes(e.code)) e.preventDefault();
+  if (e.code === "Space" || e.code === "ArrowUp") { started = true; jump(); }
+  if (e.code === "ArrowDown") keys.ArrowDown = true;
+});
+document.addEventListener("keyup", e => { if (e.code === "ArrowDown") keys.ArrowDown = false; });
+canvas.addEventListener("pointerdown", () => { started = true; jump(); });
 
-      // Draw Dino (Orange block matching your theme)
-      ctx.fillStyle = "#ea580c";
-      ctx.fillRect(dino.x, dino.y, dino.width, dino.height);
-
-      // Move & Draw Cactus (Dark brown obstacle)
-      cactus.x -= gameSpeed;
-      if (cactus.x + cactus.width < 0) {
-        cactus.x = canvas.width + Math.random() * 150; // Respawn cactus
-        score++;
-        gameSpeed += 0.2; // Slowly increase difficulty
-      }
-      ctx.fillStyle = "#431407";
-      ctx.fillRect(cactus.x, cactus.y, cactus.width, cactus.height);
-
-      // Draw Score
-      ctx.fillStyle = "#431407";
-      ctx.font = "16px Poppins, sans-serif";
-      ctx.fillText("Score: " + score, 10, 25);
-
-      // Collision Detection
-      if (
-        dino.x < cactus.x + cactus.width &&
-        dino.x + dino.width > cactus.x &&
-        dino.y < cactus.y + cactus.height &&
-        dino.y + dino.height > cactus.y
-      ) {
-        isGameRunning = false;
-        ctx.fillStyle = "rgba(255, 247, 237, 0.85)";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = "#ea580c";
-        ctx.font = "bold 20px Poppins, sans-serif";
-        ctx.fillText("Game Over! Final Score: " + score, 115, 70);
-        ctx.font = "14px Poppins, sans-serif";
-        ctx.fillStyle = "#431407";
-        ctx.fillText("Press SPACE or Click to play again", 135, 95);
-        return;
-      }
-
-      animationId = requestAnimationFrame(update);
-    }
-  </script>
+// Button now opens/closes the game
+btn.addEventListener("click", () => {
+  const opening = !box.classList.contains("open");
+  box.classList.toggle("open", opening);
+  btn.textContent = opening ? "Close game" : "Click me!";
+  if (opening) {
+    reset();
+    started = false;
+    running = true;
+    lastTime = performance.now();
+    requestAnimationFrame(loop);
+  } else {
+    running = false;
+  }
+});
+</script>
 </body>
 </html>
